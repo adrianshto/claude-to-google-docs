@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:developers.google.com)",
+      "WebFetch(domain:issuetracker.google.com)",
+      "WebFetch(domain:www.danielcorin.com)",
+      "WebFetch(domain:simonwillison.net)",
+      "WebFetch(domain:observablehq.com)",
+      "WebFetch(domain:gist.github.com)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/agoramachina/claude-exporter/main/chrome/manifest.json\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/agoramachina/claude-exporter/main/chrome/background.js\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/agoramachina/claude-exporter/main/chrome/options.html\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/agoramachina/claude-exporter/main/chrome/options.js\")"
+    ]
+  }
+}

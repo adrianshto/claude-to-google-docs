@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Claude to Google Docs — Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #f5f5f5;
+      padding: 40px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      color: #666;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .field-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #333;
+    }
+    .help-text {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #d0d0d0;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: monospace;
+    }
+    input:focus {
+      outline: none;
+      border-color: #c96442;
+    }
+    .btn {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #c96442;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #b5573a; }
+    .btn-secondary {
+      background: #eee;
+      color: #333;
+      margin-left: 8px;
+    }
+    .btn-secondary:hover { background: #ddd; }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+    }
+    .status.success {
+      display: block;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .status.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    .section h2 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    ol {
+      margin-left: 20px;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.8;
+    }
+    code {
+      background: #f0f0f0;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Claude to Google Docs</h1>
+    <p class="subtitle">Settings</p>
+
+    <div class="field-group">
+      <label for="org-id">Claude Organization ID</label>
+      <p class="help-text">
+        Go to <a href="https://claude.ai/settings/account" target="_blank">claude.ai/settings/account</a>
+        and copy the UUID from the URL bar.
+      </p>
+      <input type="text" id="org-id" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+    </div>
+
+    <div class="field-group">
+      <label for="client-id">Google OAuth Client ID</label>
+      <p class="help-text">
+        From your Google Cloud Console project. See setup instructions below.
+      </p>
+      <input type="text" id="client-id" placeholder="xxxxxxxxxxxx.apps.googleusercontent.com">
+    </div>
+
+    <div class="actions">
+      <button id="save-btn" class="btn btn-primary">Save</button>
+      <button id="test-btn" class="btn btn-secondary">Test Connection</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="section">
+      <h2>Setup Guide</h2>
+      <ol>
+        <li>Go to the <a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a></li>
+        <li>Create a new project (or use an existing one)</li>
+        <li>Enable the <strong>Google Docs API</strong> and <strong>Google Drive API</strong></li>
+        <li>Go to <strong>APIs & Services → Credentials</strong></li>
+        <li>Click <strong>Create Credentials → OAuth Client ID</strong></li>
+        <li>Application type: <strong>Chrome Extension</strong></li>
+        <li>Enter your extension ID (find it at <code>chrome://extensions</code>)</li>
+        <li>Copy the Client ID and paste it above</li>
+        <li>Update the <code>manifest.json</code> file with your Client ID in the <code>oauth2.client_id</code> field</li>
+      </ol>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

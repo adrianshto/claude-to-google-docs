@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude to Google Docs</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Claude &rarr; Google Docs</h1>
+      <p class="subtitle" id="status-text">Detecting artifacts...</p>
+    </header>
+
+    <!-- Error state -->
+    <div id="error-section" class="section hidden">
+      <div class="error-box">
+        <p id="error-message"></p>
+        <button id="retry-btn" class="btn btn-secondary">Retry</button>
+      </div>
+    </div>
+
+    <!-- Not on Claude page -->
+    <div id="not-claude-section" class="section hidden">
+      <div class="info-box">
+        <p>Navigate to a Claude.ai conversation to get started.</p>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div id="main-section" class="section hidden">
+
+      <!-- Doc Title -->
+      <div class="field-group">
+        <label for="doc-title">Document Title</label>
+        <input type="text" id="doc-title" placeholder="AD001 | Brief Title">
+      </div>
+
+      <!-- Artifacts -->
+      <div class="field-group">
+        <label>Scripts <span class="count" id="artifact-count">(0)</span></label>
+        <div id="artifact-list" class="artifact-list">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="artifact-actions">
+          <button id="select-all-btn" class="btn btn-small">Select All</button>
+          <button id="deselect-all-btn" class="btn btn-small">Deselect All</button>
+        </div>
+      </div>
+
+      <!-- Brief Form -->
+      <details class="brief-section" open>
+        <summary><strong>Brief</strong></summary>
+
+        <div class="brief-form" id="brief-form">
+          <div class="field-group">
+            <label for="brief-cta">Call To Action</label>
+            <input type="text" id="brief-cta" placeholder="e.g. Shop Now">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-headline">Headline</label>
+            <input type="text" id="brief-headline" placeholder="">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-fb-page">Facebook Page</label>
+            <input type="text" id="brief-fb-page" placeholder="e.g. Energy & Wellness Club">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-images">Images/Videos</label>
+            <textarea id="brief-images" rows="2" placeholder="1."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="brief-instructions">Instructions</label>
+            <input type="text" id="brief-instructions" value="Each Variation should be tested against each photo">
+          </div>
+
+          <hr class="divider">
+
+          <div class="field-group">
+            <label for="brief-hypothesis">Hypothesis</label>
+            <input type="text" id="brief-hypothesis" placeholder="">
+          </div>
+
+          <div class="field-group">
+            <label>Problems</label>
+            <div class="multi-field">
+              <input type="text" id="brief-problem1" placeholder="Problem 1">
+              <input type="text" id="brief-problem2" placeholder="None">
+              <input type="text" id="brief-problem3" placeholder="None">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Secondary Problems</label>
+            <div class="multi-field">
+              <input type="text" id="brief-sec-problem1" placeholder="None">
+              <input type="text" id="brief-sec-problem2" placeholder="None">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="brief-strategist">Strategist/scriptwriter</label>
+            <input type="text" id="brief-strategist" placeholder="e.g. Adrian - AD">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-editor">Video Editor</label>
+            <input type="text" id="brief-editor" placeholder="None">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-video-length">Video Length</label>
+            <input type="text" id="brief-video-length" placeholder="None">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-aspect-ratio">Aspect Ratio</label>
+            <input type="text" id="brief-aspect-ratio" placeholder="None">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-actor">Actor</label>
+            <input type="text" id="brief-actor" placeholder="None">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-angle">Angle/Mechanism</label>
+            <input type="text" id="brief-angle" placeholder="">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-awareness">Awareness Stage/Level</label>
+            <input type="text" id="brief-awareness" placeholder="e.g. Problem Aware">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-creator">Creator</label>
+            <input type="text" id="brief-creator" placeholder="e.g. Adrian - AD">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-concept-cat">Concept Category</label>
+            <input type="text" id="brief-concept-cat" placeholder="e.g. Level 3">
+          </div>
+
+          <div class="field-group">
+            <label for="brief-new-structure">New Structure?</label>
+            <input type="text" id="brief-new-structure" placeholder="N">
+          </div>
+        </div>
+      </details>
+
+      <!-- Create Button -->
+      <button id="create-btn" class="btn btn-primary" disabled>
+        <span id="create-btn-text">Create Google Doc</span>
+        <span id="create-btn-loading" class="hidden">Creating...</span>
+      </button>
+    </div>
+
+    <!-- Success state -->
+    <div id="success-section" class="section hidden">
+      <div class="success-box">
+        <p>Google Doc created! <span id="share-note" class="share-note">Anyone with the link can edit.</span></p>
+        <a id="doc-link" href="#" target="_blank" class="btn btn-primary">Open Document</a>
+        <button id="copy-link-btn" class="btn btn-secondary">Copy Link</button>
+        <span id="copied-msg" class="copied-msg hidden">Copied!</span>
+      </div>
+    </div>
+
+    <footer>
+      <a href="#" id="open-options">Settings</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
